@@ -18,16 +18,16 @@ LANGS = {
     "ar": dict(
         lang="ar", dir="rtl", url=SITE + "/", locale="ar_AR", altlocale="en_US",
         title="ذِكر · مسبحة إلكترونية وعدّاد أذكار | Dhikr · Digital Tasbih",
-        desc="مسبحة إلكترونية هادئة وبسيطة: اختر ذكرك من القرآن والسنة والصلاة على النبي ﷺ والأسماء الحسنى، واضغط في أي مكان. مجانية بلا إعلانات، وقفٌ لوجه الله. Dhikr — a calm, free digital tasbih.",
+        desc="مسبحة إلكترونية هادئة وبسيطة: اختر ذكرك من القرآن والسنة والصلاة على النبي ﷺ والأسماء الحسنى، واضغط في أي مكان للعدّ. Dhikr — a calm digital tasbih.",
         ogtitle="ذِكر · مسبحة إلكترونية هادئة | Dhikr",
-        ogdesc="اختر ذكرك واضغط، فيظهر برفق مع العدّ. مجانية بلا إعلانات، وقفٌ لوجه الله. · A calm digital tasbih — free, no ads, a waqf for all.",
+        ogdesc="مسبحة إلكترونية هادئة: اختر ذكرك واضغط للعدّ · A calm digital tasbih: choose your dhikr and tap to count",
     ),
     "en": dict(
         lang="en", dir="ltr", url=SITE + "/en/", locale="en_US", altlocale="ar_AR",
         title="Dhikr · Digital Tasbih & Dhikr Counter | ذِكر · مسبحة إلكترونية",
-        desc="A calm, minimal digital tasbih. Choose adhkar from the Qur’an, the Sunnah, salawat and the Beautiful Names of Allah, then tap anywhere to count. Free, no ads — a waqf for all Muslims.",
+        desc="A calm, minimal digital tasbih. Choose adhkar from the Qur’an, the Sunnah, salawat and the Beautiful Names of Allah, then tap anywhere to count.",
         ogtitle="Dhikr · a calm digital tasbih | ذِكر",
-        ogdesc="Choose your dhikr and tap — the phrase reappears softly as you count. Free, no ads, a waqf for all. · مسبحة إلكترونية هادئة، وقفٌ لوجه الله.",
+        ogdesc="A calm digital tasbih: choose your dhikr and tap to count · مسبحة إلكترونية هادئة: اختر ذكرك واضغط للعدّ",
     ),
 }
 
