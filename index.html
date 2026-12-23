@@ -512,7 +512,8 @@ function render(){
 // Feedback on each tap, fired from the click (a real user gesture, which phones require).
 // Android: short vibration. iPhone (iOS 18+): the system switch tick. Optional soft click sound for every device.
 const canVib=typeof navigator.vibrate==='function';
-function iosTick(){try{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);l.click();l.remove()}catch(e){}}
+let hapL=null;
+function iosTick(){try{if(!hapL){hapL=document.createElement('label');hapL.setAttribute('aria-hidden','true');hapL.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;hapL.appendChild(i);document.body.appendChild(hapL)}hapL.click()}catch(e){}}
 let actx=null;
 let nbuf=null;
 function tick(t,v){
@@ -551,7 +552,10 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')
 addEventListener('pagehide',flushTaps);
 
 pad.addEventListener('pointerdown',e=>{if(e.button>0)return;tap()});
-pad.addEventListener('click',()=>feedback(lastDone));
+let lastFb=0;
+function padFb(){const t=performance.now();if(t-lastFb<250)return;lastFb=t;feedback(lastDone)}
+pad.addEventListener('touchend',padFb,{passive:true});
+pad.addEventListener('click',padFb);
 pad.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat){tap();feedback(lastDone)}}});
 document.addEventListener('keydown',e=>{
   const open=[...document.querySelectorAll('.sheet')].some(s=>!s.hidden);
