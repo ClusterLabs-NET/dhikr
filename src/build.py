@@ -58,15 +58,37 @@ def icon(size, bg=None, pad=0.0, color="#000000"):
 def save(name, png):
     (ROOT / name).write_bytes(png)
 
-save("favicon-32.png", icon(32, pad=0.02))
-save("favicon-64.png", icon(64, pad=0.02))
-save("apple-touch-icon.png", icon(180, bg="#e6efe5", pad=0.2, color="#163828"))
-save("icon-192.png", icon(192, bg="#e6efe5", pad=0.2, color="#163828"))
-save("icon-512.png", icon(512, bg="#e6efe5", pad=0.2, color="#163828"))
-save("icon-maskable-512.png", icon(512, bg="#e6efe5", pad=0.28, color="#163828"))
+# App icons: the eight-point star motif from the app (two squares and circles), green on sage.
+def star(size, rounded=True, pad=0.10, sw=None, inner=True):
+    sw = sw or (7 if size <= 48 else 4.2)
+    r = 22 if rounded else 0
+    c = 50; h = 30 * (1 - pad * 2) / 0.8  # half-side of the squares
+    sq = f'<rect x="{c-h:.2f}" y="{c-h:.2f}" width="{2*h:.2f}" height="{2*h:.2f}"/>'
+    rings = f'<circle cx="50" cy="50" r="{h*1.414:.2f}"/>' + (f'<circle cx="50" cy="50" r="{h*0.63:.2f}"/>' if inner else '')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="{r}" fill="#e6efe5"/>'
+           f'<g fill="none" stroke="#2e7a57" stroke-width="{sw}" stroke-linejoin="round">{sq}<g transform="rotate(45 50 50)">{sq}</g>{rings}</g></svg>')
+    return svg, cairosvg.svg2png(bytestring=svg.encode(), output_width=size, output_height=size)
+
+def save(name, png):
+    (ROOT / name).write_bytes(png)
+
+def fav(size):
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#e6efe5"/>'
+           '<g fill="none" stroke="#2e7a57" stroke-width="5.5" stroke-linejoin="round"><rect x="27" y="27" width="46" height="46"/>'
+           '<rect x="27" y="27" width="46" height="46" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="40.5"/></g></svg>')
+    return svg, cairosvg.svg2png(bytestring=svg.encode(), output_width=size, output_height=size)
+fav_svg, _ = fav(64)
+(ROOT / "favicon.svg").write_text(fav_svg, encoding="utf-8")
+save("favicon-32.png", fav(32)[1])
+save("favicon-64.png", fav(64)[1])
+save("apple-touch-icon.png", star(180, rounded=False, pad=0.16)[1])
+save("icon-192.png", star(192, rounded=False, pad=0.16)[1])
+save("icon-512.png", star(512, rounded=False, pad=0.16)[1])
+save("icon-maskable-512.png", star(512, rounded=False, pad=0.24)[1])
 import io
-fav = Image.open(io.BytesIO(icon(64, pad=0.02))).convert("RGBA")
-fav.save(ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+Image.open(io.BytesIO(fav(64)[1])).convert("RGBA").save(ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+# Cluster Labs logo, used only for the credit line in About.
+save("cl-logo.png", icon(64, pad=0.02))
 
 manifest = {
     "name": "ذِكر · Dhikr",
