@@ -387,6 +387,11 @@ function render(){
   save();
 }
 
+// Haptics: Android uses a very short vibration; iPhone (no vibrate API) uses the system switch tick, which needs a finger-up gesture.
+const canVib=typeof navigator.vibrate==='function';
+const tick=(()=>{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);return()=>{try{l.click()}catch(e){}}})();
+let pendingTick=null;
+function haptic(done){if(!S.vib)return;if(canVib){try{navigator.vibrate(done?[10,60,10]:8)}catch(e){}}else pendingTick=done}
 function pop(id,c='pop'){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
 function tap(){
   const d=cur();
@@ -396,7 +401,7 @@ function tap(){
   let done=false;
   if(S.n>1&&S.rep>=S.n){done=true;S.rep=0;ga('dhikr_set_complete',{goal:S.n,phrases:S.sel.length})}
   if(S.n===1||S.rot!=='set'||done)S.idx=(S.idx+1)%S.sel.length;
-  if(S.vib)try{navigator.vibrate?.(done?[30,60,30]:8)}catch(e){}
+  haptic(done);
   $('hint').style.opacity=0;
   render();
   if(done){count(S.n);if(S.rot==='set'&&S.sel.length>1)setTimeout(()=>{if(S.rep===0){S.last=null;render();pop('ar')}},900)}
@@ -407,6 +412,8 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')
 addEventListener('pagehide',flushTaps);
 
 pad.addEventListener('pointerdown',e=>{if(e.button>0)return;tap()});
+pad.addEventListener('pointerup',()=>{if(pendingTick===null)return;const d=pendingTick;pendingTick=null;tick();if(d)setTimeout(tick,110)});
+pad.addEventListener('pointercancel',()=>{pendingTick=null});
 pad.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)tap()}});
 document.addEventListener('keydown',e=>{
   const open=[...document.querySelectorAll('.sheet')].some(s=>!s.hidden);
