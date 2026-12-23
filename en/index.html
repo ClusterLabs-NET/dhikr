@@ -193,7 +193,7 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 <div class="scr">
 <div class="opt col"><span data-t="lang">اللغة</span><div class="seg" id="lng" role="group" aria-label="Language"><button data-v="ar" aria-pressed="true">العربية</button><button data-v="en" aria-pressed="false">English</button></div></div>
 <div class="opt col"><span data-t="pick">اختر الأذكار</span><button class="cur" id="choose"><b id="curtxt"></b><span id="curn"></span><span class="chev" aria-hidden="true">›</span></button></div>
-<div class="opt col"><span data-t="repeat">التكرار</span><div class="seg" id="mode" role="group"><button data-n="1" aria-pressed="true" data-t="each">كل ضغطة</button><button data-n="33" aria-pressed="false">33</button><button data-n="100" aria-pressed="false">100</button><button data-n="1000" aria-pressed="false">1,000</button><button data-n="10000" aria-pressed="false">10,000</button><input id="custom" type="number" inputmode="numeric" min="2" max="1000000" step="1" placeholder="عدد" data-tp="customPh" aria-label="عدد مخصص" data-ta="customLb"></div></div>
+<div class="opt col"><span data-t="repeat">التكرار</span><div class="seg" id="mode" role="group"><button data-n="1" aria-pressed="true" data-t="each">كل ضغطة</button><button data-n="33" aria-pressed="false">33</button><button data-n="100" aria-pressed="false">100</button><button data-n="1000" aria-pressed="false">1,000</button><button data-n="10000" aria-pressed="false">10,000</button><input id="custom" type="number" inputmode="numeric" min="2" max="1000000" step="1" placeholder="ادخل العدد" data-tp="customPh" aria-label="عدد مخصص" data-ta="customLb"></div></div>
 <div class="opt col" id="rotrow"><span data-t="rotate">التناوب</span><div class="seg" id="rot" role="group"><button data-r="tap" aria-pressed="true" data-t="everyTap">كل ضغطة</button><button data-r="set" aria-pressed="false" data-t="afterSet">بعد كل مجموعة</button></div></div>
 <div class="opt"><span data-t="colour">اللون</span><div class="pal" id="pal" role="group"><button data-p="sage" aria-pressed="true" data-ta="sage" aria-label="أخضر هادئ"><i style="background:#7fb596"></i></button><button data-p="mist" aria-pressed="false" data-ta="mist" aria-label="أزرق ضبابي"><i style="background:#86abd0"></i></button><button data-p="sand" aria-pressed="false" data-ta="sand" aria-label="رملي"><i style="background:#e4d9ab"></i></button></div></div>
 <div class="opt"><span data-t="vibrate">اهتزاز عند الضغط</span><button class="tg" id="vib" aria-pressed="true" data-ta="vibrate" aria-label="اهتزاز عند الضغط"></button></div>
@@ -353,7 +353,7 @@ const G=[
 
 
 const T={
-ar:{customPh:'عدد',customLb:'عدد مخصص',sound:'صوت نقرة خفيف',dev:'تطوير Cluster Labs · clusterlabs.net',pick:'اختر الأذكار',h1:'ذِكر — مسبحة إلكترونية هادئة',hint:'اضغط في أي مكان',settings:'الإعدادات',lang:'اللغة',repeat:'التكرار',each:'كل ضغطة',rotate:'التناوب',everyTap:'كل ضغطة',afterSet:'بعد كل مجموعة',colour:'اللون',vibrate:'اهتزاز عند الضغط',count:'العدد',reset:'تصفير',done:'تم',clear:'مسح',close:'إغلاق',choose:'اختر الذكر',about:'عن التطبيق',padLabel:'اضغط للذكر',sage:'أخضر هادئ',mist:'أزرق ضبابي',sand:'رملي',whatsapp:'واتساب',copy:'نسخ الرابط',copied:'تم النسخ',share:'مشاركة',
+ar:{customPh:'ادخل العدد',customLb:'عدد مخصص',sound:'صوت نقرة خفيف',dev:'تطوير Cluster Labs · clusterlabs.net',pick:'اختر الأذكار',h1:'ذِكر — مسبحة إلكترونية هادئة',hint:'اضغط في أي مكان',settings:'الإعدادات',lang:'اللغة',repeat:'التكرار',each:'كل ضغطة',rotate:'التناوب',everyTap:'كل ضغطة',afterSet:'بعد كل مجموعة',colour:'اللون',vibrate:'اهتزاز عند الضغط',count:'العدد',reset:'تصفير',done:'تم',clear:'مسح',close:'إغلاق',choose:'اختر الذكر',about:'عن التطبيق',padLabel:'اضغط للذكر',sage:'أخضر هادئ',mist:'أزرق ضبابي',sand:'رملي',whatsapp:'واتساب',copy:'نسخ الرابط',copied:'تم النسخ',share:'مشاركة',
  sel:n=>n+' مختارة',rotating:n=>n+' بالتناوب',
  sec:{q:'القرآن',s:'السنة',p:'الصلاة على النبي',n:'الأسماء الحسنى',r:'الراتب الحدادي',t:'أذكار الطريق'},
  msg:'ذِكر — مسبحة إلكترونية هادئة'},
@@ -432,7 +432,7 @@ function iosTick(){try{const l=document.createElement('label');l.setAttribute('a
 let actx=null;
 let nbuf=null;
 function tick(t,v){
-  if(!nbuf){nbuf=actx.createBuffer(1,Math.round(actx.sampleRate*.012),actx.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(actx.sampleRate*.0024))}
+  if(!nbuf){nbuf=actx.createBuffer(1,Math.round(actx.sampleRate*.012),actx.sampleRate);const d=nbuf.getChannelData(0);let r=0x9e3779b9;const rnd=()=>{r^=r<<13;r^=r>>>17;r^=r<<5;return((r>>>0)/4294967296)};for(let i=0;i<d.length;i++)d[i]=(rnd()*2-1)*Math.exp(-i/(actx.sampleRate*.0024))}
   const src=actx.createBufferSource(),bp=actx.createBiquadFilter(),g=actx.createGain();
   src.buffer=nbuf;bp.type='bandpass';bp.frequency.value=1500;bp.Q.value=.8;g.gain.value=v;
   const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;
