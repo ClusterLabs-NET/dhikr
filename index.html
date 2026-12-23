@@ -420,8 +420,14 @@ function render(){
 const canVib=typeof navigator.vibrate==='function';
 function iosTick(){try{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);l.click();l.remove()}catch(e){}}
 let actx=null;
-function tone(t,f,v){const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+.035);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.07)}
-function clickSound(done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume();const t=actx.currentTime+.005;tone(t,1500,.07);if(done)tone(t+.11,1100,.07)}catch(e){}}
+let nbuf=null;
+function tick(t,v){
+  if(!nbuf){nbuf=actx.createBuffer(1,Math.round(actx.sampleRate*.012),actx.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(actx.sampleRate*.0016))}
+  const src=actx.createBufferSource(),bp=actx.createBiquadFilter(),g=actx.createGain();
+  src.buffer=nbuf;bp.type='bandpass';bp.frequency.value=3200;bp.Q.value=1.2;g.gain.value=v;
+  src.connect(bp);bp.connect(g);g.connect(actx.destination);src.start(t);
+}
+function clickSound(done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume();const t=actx.currentTime+.005;tick(t,.5);if(done)tick(t+.12,.4)}catch(e){}}
 let lastDone=false;
 function feedback(done){
   if(S.vib){if(canVib){try{navigator.vibrate(done?[18,80,18]:15)}catch(e){}}else{iosTick();if(done)setTimeout(iosTick,130)}}
