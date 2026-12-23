@@ -55,7 +55,7 @@ gtag('config','G-SD1CN95CFC',{allow_google_signals:false,allow_ad_personalizatio
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e6efe5,#0f1d17);--soft:light-dark(#d5e4d3,#1a2e25);--ink:light-dark(#163828,#e2eee5);--mute:light-dark(#57725f,#9db8a8);--acc:light-dark(#2e7a57,#7fc6a1);--card:light-dark(#f4f9f3,#142720)}
 :root[data-pal=mist]{--bg:light-dark(#e5edf5,#0d1824);--soft:light-dark(#d3e0ec,#18293d);--ink:light-dark(#132f48,#dee9f4);--mute:light-dark(#526b84,#a0b7cd);--acc:light-dark(#3771a6,#8cb9e2);--card:light-dark(#f3f7fb,#122234)}
-:root[data-pal=sand]{--bg:light-dark(#f5eed8,#1b170c);--soft:light-dark(#ebe0bd,#2c2615);--ink:light-dark(#3b3217,#f2e9cf);--mute:light-dark(#7a6c40,#c4b88f);--acc:light-dark(#9c7b1f,#e0c06a);--card:light-dark(#fcf8ec,#241f11)}
+:root[data-pal=sand]{--bg:light-dark(#f7f4e6,#1a1910);--soft:light-dark(#eee9d2,#2a2818);--ink:light-dark(#38341f,#f0ebd6);--mute:light-dark(#77704f,#bdb592);--acc:light-dark(#8c7a3a,#d8ca94);--card:light-dark(#fcfbf3,#22200f)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow:hidden;transition:background .4s}
@@ -88,7 +88,7 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 .ring.on{opacity:1}
 .ring circle{fill:none;stroke-width:1.4}
 .ring .tr{stroke:var(--ink);opacity:.1}
-.ring .fl{stroke:light-dark(#dcc983,#d9c88f);stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset .35s cubic-bezier(.2,.7,.3,1)}
+.ring .fl{stroke:light-dark(#c39a2c,#e2c46e);stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset .35s cubic-bezier(.2,.7,.3,1)}
 .ring.snap .fl{transition:none}
 @keyframes pulse{0%{transform:scale(1);opacity:.22}100%{transform:scale(1.04);opacity:.12}}
 .now{position:relative;text-align:center;padding:24px;pointer-events:none;max-width:580px}
@@ -188,7 +188,7 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 <div class="opt col"><span data-t="pick">اختر الأذكار</span><button class="cur" id="choose"><b id="curtxt"></b><span id="curn"></span><span class="chev" aria-hidden="true">›</span></button></div>
 <div class="opt col"><span data-t="repeat">التكرار</span><div class="seg" id="mode" role="group"><button data-n="1" aria-pressed="true" data-t="each">كل ضغطة</button><button data-n="33" aria-pressed="false">33</button><button data-n="100" aria-pressed="false">100</button><button data-n="1000" aria-pressed="false">1,000</button><button data-n="10000" aria-pressed="false">10,000</button></div></div>
 <div class="opt col" id="rotrow"><span data-t="rotate">التناوب</span><div class="seg" id="rot" role="group"><button data-r="tap" aria-pressed="true" data-t="everyTap">كل ضغطة</button><button data-r="set" aria-pressed="false" data-t="afterSet">بعد كل مجموعة</button></div></div>
-<div class="opt"><span data-t="colour">اللون</span><div class="pal" id="pal" role="group"><button data-p="sage" aria-pressed="true" data-ta="sage" aria-label="أخضر هادئ"><i style="background:#7fb596"></i></button><button data-p="mist" aria-pressed="false" data-ta="mist" aria-label="أزرق ضبابي"><i style="background:#86abd0"></i></button><button data-p="sand" aria-pressed="false" data-ta="sand" aria-label="رملي"><i style="background:#dcc27a"></i></button></div></div>
+<div class="opt"><span data-t="colour">اللون</span><div class="pal" id="pal" role="group"><button data-p="sage" aria-pressed="true" data-ta="sage" aria-label="أخضر هادئ"><i style="background:#7fb596"></i></button><button data-p="mist" aria-pressed="false" data-ta="mist" aria-label="أزرق ضبابي"><i style="background:#86abd0"></i></button><button data-p="sand" aria-pressed="false" data-ta="sand" aria-label="رملي"><i style="background:#e4d9ab"></i></button></div></div>
 <div class="opt"><span data-t="vibrate">اهتزاز عند الضغط</span><button class="tg" id="vib" aria-pressed="true" data-ta="vibrate" aria-label="اهتزاز عند الضغط"></button></div>
 <div class="opt"><span><span data-t="count">العدد</span> <b id="total">0</b></span><button class="btn" id="reset" data-t="reset">تصفير</button></div>
 </div>
