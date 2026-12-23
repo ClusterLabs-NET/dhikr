@@ -40,7 +40,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"ذِكر","alternateName":["Dhikr","مسبحة إلكترونية","Digital Tasbih"],"url":"https://dhikr.clusterlabs.net/","description":"مسبحة إلكترونية هادئة وبسيطة لأذكار القرآن والسنة والصلاة على النبي ﷺ والأسماء الحسنى. A calm, free digital tasbih and dhikr counter.","inLanguage":["ar","en"],"applicationCategory":"LifestyleApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://dhikr.clusterlabs.net/og.png","publisher":{"@type":"Organization","name":"مؤسسة ضفاف وادي الأردن لتكنولوجيا المعلومات","alternateName":"Jordan River Banks for Information Technology"},"creator":{"@type":"Organization","name":"Cluster Labs","url":"https://www.clusterlabs.net/"},"keywords":"ذكر, مسبحة إلكترونية, عداد تسبيح, أذكار, تسبيح, استغفار, الصلاة على النبي, الأسماء الحسنى, dhikr, tasbih, digital tasbih, dhikr counter, adhkar"}
+{"@context":"https://schema.org","@type":"WebApplication","name":"ذِكر","alternateName":["Dhikr","مسبحة إلكترونية","Digital Tasbih"],"url":"https://dhikr.clusterlabs.net/","description":"مسبحة إلكترونية هادئة وبسيطة لأذكار القرآن والسنة والصلاة على النبي ﷺ والأسماء الحسنى. A calm, free digital tasbih and dhikr counter.","inLanguage":["ar","en"],"applicationCategory":"LifestyleApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://dhikr.clusterlabs.net/og.png","publisher":{"@type":"Organization","name":"مؤسسة ضفاف وادي الأردن لتكنولوجيا المعلومات","alternateName":"Jordan Valley Banks for Information Technology"},"creator":{"@type":"Organization","name":"Cluster Labs","url":"https://www.clusterlabs.net/"},"keywords":"ذكر, مسبحة إلكترونية, عداد تسبيح, أذكار, تسبيح, استغفار, الصلاة على النبي, الأسماء الحسنى, dhikr, tasbih, digital tasbih, dhikr counter, adhkar"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,7 +178,7 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 <div class="ph"><h2 id="sth" data-t="settings">الإعدادات</h2><button class="ib" id="info" aria-label="عن التطبيق" data-ta="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".9" fill="currentColor" stroke="none"/></svg></button></div>
 <div class="scr">
 <div class="opt col"><span data-t="lang">اللغة</span><div class="seg" id="lng" role="group" aria-label="Language"><button data-v="ar" aria-pressed="true">العربية</button><button data-v="en" aria-pressed="false">English</button></div></div>
-<div class="opt"><button class="cur" id="choose"><b id="curtxt"></b><span id="curn"></span><span class="chev" aria-hidden="true">›</span></button></div>
+<div class="opt col"><span data-t="pick">اختر الأذكار</span><button class="cur" id="choose"><b id="curtxt"></b><span id="curn"></span><span class="chev" aria-hidden="true">›</span></button></div>
 <div class="opt col"><span data-t="repeat">التكرار</span><div class="seg" id="mode" role="group"><button data-n="1" aria-pressed="true" data-t="each">كل ضغطة</button><button data-n="33" aria-pressed="false">33</button><button data-n="100" aria-pressed="false">100</button><button data-n="1000" aria-pressed="false">1,000</button><button data-n="10000" aria-pressed="false">10,000</button></div></div>
 <div class="opt col" id="rotrow"><span data-t="rotate">التناوب</span><div class="seg" id="rot" role="group"><button data-r="tap" aria-pressed="true" data-t="everyTap">كل ضغطة</button><button data-r="set" aria-pressed="false" data-t="afterSet">بعد كل مجموعة</button></div></div>
 <div class="opt"><span data-t="colour">اللون</span><div class="pal" id="pal" role="group"><button data-p="sage" aria-pressed="true" data-ta="sage" aria-label="أخضر هادئ"><i style="background:#7fb596"></i></button><button data-p="mist" aria-pressed="false" data-ta="mist" aria-label="أزرق ضبابي"><i style="background:#86abd0"></i></button><button data-p="sand" aria-pressed="false" data-ta="sand" aria-label="رملي"><i style="background:#dcc27a"></i></button></div></div>
@@ -195,10 +195,13 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 .abt p{margin:0 0 6px;font-size:15px}
 .abt .waqf{margin:14px 0 4px;padding:14px 16px;border-radius:18px;background:var(--card)}
 .abt .waqf p{margin:0}
-.abt .du{font-family:Amiri,serif;font-size:19px;text-align:center;margin:14px 0 0;color:var(--mute)}
-.share{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.abt .du{font-family:Amiri,serif;font-size:19px;text-align:center;margin:26px 0 8px;color:var(--mute)}
+.abt .arn{color:var(--mute);text-align:left;unicode-bidi:plaintext;direction:rtl;text-align:end}
+:root[dir=ltr] .abt .arn{text-align:left}
+.abt .lk{color:var(--acc);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
 .share .btn{flex:1 1 120px;min-height:44px;font-size:14px}
-.by{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--mute)}
+.by{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;font-size:13px;color:var(--mute);direction:ltr}
 .by img{width:22px;height:22px}
 @media (prefers-color-scheme:dark){.by img{filter:invert(1)}}
 </style>
@@ -210,9 +213,10 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 <p><b>ذِكر</b> مسبحة إلكترونية هادئة وبسيطة. اختر ذكرًا واحدًا أو عدة أذكار تتناوب، وحدد العدد (33، 100، 1000، 10000)، ثم اضغط في أي مكان فيظهر الذكر برفق في وسط الشاشة مع العدّ.</p>
 <h3>الأذكار</h3>
 <p>من القرآن الكريم، والسنة النبوية، والصلاة على النبي ﷺ، والأسماء الحسنى، والراتب الحدادي، وأذكار الطريق.</p>
-<div class="waqf"><p><b>وقفٌ لوجه الله تعالى</b> من مؤسسة ضفاف وادي الأردن لتكنولوجيا المعلومات، صدقةً جاريةً لجميع المسلمين. مجاني بلا إعلانات، ومفتوح للنشر والتوزيع.</p></div>
+<div class="waqf"><p><b>وقفٌ لوجه الله تعالى</b> من مؤسسة ضفاف وادي الأردن لتكنولوجيا المعلومات، صدقةً جاريةً للأمة ولنفع الناس جميعًا. مجاني بلا إعلانات، ومتاح للجميع للاستخدام والنشر والتوزيع.</p></div>
 <h3>التطوير</h3>
-<p>صمّمه وطوّره فريق Cluster Labs.</p>
+<p>صمّمه وطوّره فريق Cluster Labs — مؤسسة ضفاف وادي الأردن لتكنولوجيا المعلومات.</p>
+<p><a class="lk" href="https://www.clusterlabs.net/" target="_blank" rel="noopener">clusterlabs.net</a></p>
 <h3>الخصوصية</h3>
 <p>اختياراتك وعدّادك محفوظة على جهازك فقط. نستخدم إحصاءات مجهولة الهوية لمعرفة عدد المستخدمين وتحسين التطبيق.</p>
 <p class="du">لا تنسونا من صالح دعائكم</p>
@@ -221,9 +225,11 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 <p><b>Dhikr</b> is a calm, minimal digital tasbih. Choose one remembrance or several to rotate through, set a count (33, 100, 1,000 or 10,000), then tap anywhere and the phrase reappears softly in the centre with each count.</p>
 <h3>The adhkar</h3>
 <p>From the Qur’an, the Sunnah, salawat on the Prophet ﷺ, the Beautiful Names of Allah, the Ratib al-Haddad and Sufi awrad. Phrases are shown in Arabic.</p>
-<div class="waqf"><p><b>A waqf for the sake of Allah</b> by Jordan River Banks for Information Technology (مؤسسة ضفاف وادي الأردن لتكنولوجيا المعلومات), as sadaqa jariyah for all Muslims. Free, with no ads, and open for anyone to share and distribute.</p></div>
+<div class="waqf"><p><b>A waqf for the sake of Allah</b> by Jordan Valley Banks for Information Technology — sadaqa jariyah for the Ummah and for the benefit of all people. Free, with no ads, and open for everyone to use, share and distribute.</p></div>
 <h3>Development</h3>
-<p>Designed and developed by Cluster Labs.</p>
+<p>Designed and developed by Cluster Labs — Jordan Valley Banks for Information Technology.</p>
+<p class="arn" lang="ar" dir="rtl">مؤسسة ضفاف وادي الأردن لتكنولوجيا المعلومات</p>
+<p><a class="lk" href="https://www.clusterlabs.net/" target="_blank" rel="noopener">clusterlabs.net</a></p>
 <h3>Privacy</h3>
 <p>Your choices and count stay on your device. We use anonymous statistics to see how many people use the app and to improve it.</p>
 <p class="du">Please remember us in your du‘a</p>
@@ -316,11 +322,11 @@ const G=[
 
 
 const T={
-ar:{h1:'ذِكر — مسبحة إلكترونية هادئة',hint:'اضغط في أي مكان',settings:'الإعدادات',lang:'اللغة',repeat:'التكرار',each:'كل ضغطة',rotate:'التناوب',everyTap:'كل ضغطة',afterSet:'بعد كل مجموعة',colour:'اللون',vibrate:'اهتزاز عند الضغط',count:'العدد',reset:'تصفير',done:'تم',clear:'مسح',close:'إغلاق',choose:'اختر الذكر',about:'عن التطبيق',padLabel:'اضغط للذكر',sage:'أخضر هادئ',mist:'أزرق ضبابي',sand:'رملي',whatsapp:'واتساب',copy:'نسخ الرابط',copied:'تم النسخ',share:'مشاركة',
+ar:{pick:'اختر الأذكار',h1:'ذِكر — مسبحة إلكترونية هادئة',hint:'اضغط في أي مكان',settings:'الإعدادات',lang:'اللغة',repeat:'التكرار',each:'كل ضغطة',rotate:'التناوب',everyTap:'كل ضغطة',afterSet:'بعد كل مجموعة',colour:'اللون',vibrate:'اهتزاز عند الضغط',count:'العدد',reset:'تصفير',done:'تم',clear:'مسح',close:'إغلاق',choose:'اختر الذكر',about:'عن التطبيق',padLabel:'اضغط للذكر',sage:'أخضر هادئ',mist:'أزرق ضبابي',sand:'رملي',whatsapp:'واتساب',copy:'نسخ الرابط',copied:'تم النسخ',share:'مشاركة',
  sel:n=>n+' مختارة',rotating:n=>n+' بالتناوب',
  sec:{q:'القرآن',s:'السنة',p:'الصلاة على النبي',n:'الأسماء الحسنى',r:'الراتب الحدادي',t:'أذكار الطريق'},
  msg:'ذِكر — مسبحة إلكترونية هادئة، وقفٌ لوجه الله ومجانية للجميع'},
-en:{h1:'Dhikr — a calm digital tasbih',hint:'Tap anywhere',settings:'Settings',lang:'Language',repeat:'Repeat each',each:'Each tap',rotate:'Rotate',everyTap:'Every tap',afterSet:'After each set',colour:'Colour',vibrate:'Vibrate on tap',count:'Count',reset:'Reset',done:'Done',clear:'Clear',close:'Close',choose:'Choose dhikr',about:'About',padLabel:'Tap to say the dhikr',sage:'Sage green',mist:'Mist blue',sand:'Soft sand',whatsapp:'WhatsApp',copy:'Copy link',copied:'Copied',share:'Share',
+en:{pick:'Choose your adhkar',h1:'Dhikr — a calm digital tasbih',hint:'Tap anywhere',settings:'Settings',lang:'Language',repeat:'Repeat each',each:'Each tap',rotate:'Rotate',everyTap:'Every tap',afterSet:'After each set',colour:'Colour',vibrate:'Vibrate on tap',count:'Count',reset:'Reset',done:'Done',clear:'Clear',close:'Close',choose:'Choose dhikr',about:'About',padLabel:'Tap to say the dhikr',sage:'Sage green',mist:'Mist blue',sand:'Soft sand',whatsapp:'WhatsApp',copy:'Copy link',copied:'Copied',share:'Share',
  sel:n=>n+' selected',rotating:n=>n+' rotating',
  sec:{q:'Qur’an',s:'Sunnah',p:'Salawat',n:'Beautiful Names',r:'Ratib al-Haddad',t:'Sufi awrad'},
  msg:'Dhikr — a calm digital tasbih, a free waqf for everyone'}

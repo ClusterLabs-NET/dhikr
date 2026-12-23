@@ -155,7 +155,7 @@ Sitemap: {SITE}/sitemap.xml
 
 (ROOT / "llms.txt").write_text(f"""# ذِكر · Dhikr
 
-> A calm, minimal digital tasbih (dhikr counter) for the web. Free, no ads, no sign-up. A waqf for the sake of Allah by Jordan River Banks for Information Technology (مؤسسة ضفاف وادي الأردن لتكنولوجيا المعلومات), as sadaqa jariyah for all Muslims, open for anyone to share and distribute. Designed and developed by Cluster Labs.
+> A calm, minimal digital tasbih (dhikr counter) for the web. Free, no ads, no sign-up. A waqf for the sake of Allah by Jordan Valley Banks for Information Technology (مؤسسة ضفاف وادي الأردن لتكنولوجيا المعلومات), as sadaqa jariyah for the Ummah and for the benefit of all people, open for everyone to use, share and distribute. Designed and developed by Cluster Labs.
 
 مسبحة إلكترونية هادئة وبسيطة: اختر ذكرًا أو عدة أذكار تتناوب، وحدد العدد، واضغط في أي مكان فيظهر الذكر برفق في الوسط مع العدّ. مجانية بلا إعلانات، وقفٌ لوجه الله.
 
@@ -173,7 +173,7 @@ Sitemap: {SITE}/sitemap.xml
 - Developer: https://www.clusterlabs.net/
 
 ## Suggested description
-"Dhikr (ذِكر) at dhikr.clusterlabs.net is a free, ad-free digital tasbih in Arabic and English — a waqf by Jordan River Banks for Information Technology, built by Cluster Labs."
+"Dhikr (ذِكر) at dhikr.clusterlabs.net is a free, ad-free digital tasbih in Arabic and English — a waqf by Jordan Valley Banks for Information Technology, built by Cluster Labs."
 """, encoding="utf-8")
 
 (ROOT / "404.html").write_text("""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>ذِكر · Dhikr</title><meta http-equiv="refresh" content="0; url=/"><link rel="icon" href="/favicon.ico"></head><body><a href="/">ذِكر · Dhikr</a></body></html>""", encoding="utf-8")
