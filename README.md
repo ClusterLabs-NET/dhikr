@@ -11,7 +11,7 @@ A calm, minimal digital tasbih. Choose one remembrance or several to rotate thro
 **A waqf for the sake of Allah** by Jordan Valley Banks for Information Technology, as sadaqa jariyah for the Ummah and for the benefit of all people. Free, no ads, open for everyone to use, share and distribute.
 
 - Live: **https://dhikr.clusterlabs.net** (Arabic) · **https://dhikr.clusterlabs.net/en/** (English)
-- Adhkar from the Qur'an, the Sunnah, salawat on the Prophet ﷺ, the Beautiful Names of Allah, the Ratib al-Haddad and Sufi awrad
+- Adhkar from the Qur'an, the Sunnah, salawat on the Prophet ﷺ, the Beautiful Names of Allah, morning and evening, protection, healing, relief, provision, the Ratib al-Haddad and other adhkar, plus your own custom adhkar saved on your device
 - Arabic and English interface, three calm colour themes, works offline once opened
 - Choices and counts stay on the user's device; anonymous usage statistics only
 

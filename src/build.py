@@ -172,7 +172,8 @@ Sitemap: {SITE}/sitemap.xml
 ## What it does
 - Tap anywhere to count; the chosen phrase reappears softly in the centre with each tap
 - Choose one dhikr or several to rotate through; counts of 33, 100, 1,000 or 10,000
-- Adhkar from the Qur'an, the Sunnah, salawat on the Prophet ﷺ, the 99 Beautiful Names of Allah, the Ratib al-Haddad and Sufi awrad (phrases in Arabic)
+- Adhkar from the Qur'an, the Sunnah, salawat on the Prophet ﷺ, the 99 Beautiful Names of Allah, morning and evening, protection, healing, relief, provision, the Ratib al-Haddad and other adhkar (phrases in Arabic)
+- Add your own adhkar; they are saved on your device only
 - Interface in Arabic (default) and English; sage, mist blue and sand colour themes; works offline once opened
 - Choices and counts are stored only on the user's device
 
