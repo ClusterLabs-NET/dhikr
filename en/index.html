@@ -444,11 +444,11 @@ const URL0='https://dhikr.clusterlabs.net/';
 const by={};
 for(const g of G){
   if(g.names)g.l=NAMES.map((n,i)=>['n'+i,n.split('/').map(x=>'يَا '+x).join(' ')]);
-  for(const [id,a] of g.l)by[id]={id,a};
+  for(const [id,a] of g.l)by[id]={id,a,k:g.k};
 }
 const MINE={k:'c',l:[]};G.push(MINE);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function syncMine(){if(!Array.isArray(S.mine))S.mine=[];S.mine=S.mine.filter(m=>m&&typeof m.id==='string'&&typeof m.a==='string');MINE.l=S.mine.map(m=>[m.id,m.a]);for(const m of S.mine)by[m.id]={id:m.id,a:m.a}}
+function syncMine(){if(!Array.isArray(S.mine))S.mine=[];S.mine=S.mine.filter(m=>m&&typeof m.id==='string'&&typeof m.a==='string');MINE.l=S.mine.map(m=>[m.id,m.a]);for(const m of S.mine)by[m.id]={id:m.id,a:m.a,k:'c'}}
 const $=i=>document.getElementById(i);
 const root=document.documentElement,pad=$('pad'),K='dhikr.v1';
 const pageLang=root.dataset.pageLang;
@@ -458,7 +458,9 @@ const fmt=x=>x.toLocaleString('en');
 const toNum=t=>+String(t).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[^0-9]/g,'');
 const words=a=>a.split(/\s+/).length;
 const ga=(e,p)=>{try{gtag('event',e,p||{})}catch(_){}};
-let tx=T.ar,sessionTaps=0;
+let tx=T.ar,sessionTaps=0,repsBy={};
+const plain=a=>a.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/\s+/g,' ').trim();
+const dinfo=d=>d.k==='c'?{dhikr_id:'custom',dhikr_name:'custom',dhikr_section:'custom'}:{dhikr_id:d.id,dhikr_name:plain(d.a).slice(0,100),dhikr_section:T.en.sec[d.k]||d.k};
 
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function cur(){return by[S.sel[S.idx%S.sel.length]]}
@@ -529,7 +531,7 @@ function feedback(done){
 function pop(id,c='pop'){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
 function tap(){
   const d=cur();
-  S.total++;S.rep++;S.last=d.id;
+  S.total++;S.rep++;S.last=d.id;repsBy[d.id]=(repsBy[d.id]||0)+1;
   if(++sessionTaps===1)ga('dhikr_start',{phrases:S.sel.length,goal:S.n});
   const st=pad.querySelector('.star');st.classList.remove('pulse');void st.offsetWidth;st.classList.add('pulse');
   let done=false;
@@ -541,7 +543,10 @@ function tap(){
   if(done){count(S.n);if(S.rot==='set'&&S.sel.length>1)setTimeout(()=>{if(S.rep===0){S.last=null;render();pop('ar')}},900)}
   pop('ar');pop('cnt','tick');
 }
-function flushTaps(){if(sessionTaps>0){ga('dhikr_taps',{taps:sessionTaps,transport_type:'beacon'});sessionTaps=0}}
+function flushTaps(){if(sessionTaps>0){ga('dhikr_taps',{taps:sessionTaps,transport_type:'beacon'});sessionTaps=0}
+  const top=Object.entries(repsBy).sort((a,b)=>b[1]-a[1]).slice(0,20);
+  for(const [id,n] of top){const d=by[id];if(d)ga('dhikr_counted',{...dinfo(d),reps:n,transport_type:'beacon'})}
+  repsBy={}}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushTaps()});
 addEventListener('pagehide',flushTaps);
 
@@ -593,7 +598,7 @@ function addMine(){const i=$('newd'),a=i.value.replace(/\s+/g,' ').trim().slice(
 $('list').addEventListener('keydown',e=>{if(e.target.id!=='newd')return;e.stopPropagation();if(e.key==='Enter'&&!e.isComposing){e.preventDefault();addMine()}});
 $('list').addEventListener('click',e=>{if(e.target.closest('#addd')){addMine();return}const x=e.target.closest('[data-del]');if(x){const id=x.dataset.del;S.mine=S.mine.filter(m=>m.id!==id);delete by[id];ga('remove_custom_dhikr',{my_adhkar:S.mine.length});syncMine();draft=draft.filter(d=>d!==id);if(S.sel.includes(id)){S.sel=S.sel.filter(d=>d!==id);S.idx=0;S.rep=0;S.last=null;render()}else save();drawList();return}const b=e.target.closest('[data-id]');if(!b)return;const id=b.dataset.id,k=draft.indexOf(id);k>-1?draft.splice(k,1):draft.push(id);drawList()});
 $('clear').addEventListener('click',()=>{draft=[];drawList()});
-$('done').addEventListener('click',()=>{if(!draft.length)return;S.sel=draft;S.idx=0;S.rep=0;S.last=null;render();ga('select_dhikr',{phrases:S.sel.length,dhikr_ids:S.sel.slice(0,8).join(',').slice(0,100)});$('sheet').hidden=true;$('settings').hidden=false;$('choose').focus()});
+$('done').addEventListener('click',()=>{if(!draft.length)return;S.sel=draft;S.idx=0;S.rep=0;S.last=null;render();ga('select_dhikr',{phrases:S.sel.length,dhikr_ids:S.sel.slice(0,8).join(',').slice(0,100)});for(const id of S.sel.slice(0,20))ga('dhikr_selected',dinfo(by[id]));$('sheet').hidden=true;$('settings').hidden=false;$('choose').focus()});
 for(const s of document.querySelectorAll('.sheet'))s.addEventListener('click',e=>{if(e.target===s){if(s.id==='welcome'){S.welcomed=true;save()}closeAll()}});
 $('wa').addEventListener('click',()=>ga('share',{method:'whatsapp'}));
 $('enter').addEventListener('click',()=>{S.welcomed=true;save();$('welcome').hidden=true;pad.focus();ga('welcome_enter')});
