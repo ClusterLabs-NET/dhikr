@@ -190,6 +190,7 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 <div class="opt col" id="rotrow"><span data-t="rotate">التناوب</span><div class="seg" id="rot" role="group"><button data-r="tap" aria-pressed="true" data-t="everyTap">كل ضغطة</button><button data-r="set" aria-pressed="false" data-t="afterSet">بعد كل مجموعة</button></div></div>
 <div class="opt"><span data-t="colour">اللون</span><div class="pal" id="pal" role="group"><button data-p="sage" aria-pressed="true" data-ta="sage" aria-label="أخضر هادئ"><i style="background:#7fb596"></i></button><button data-p="mist" aria-pressed="false" data-ta="mist" aria-label="أزرق ضبابي"><i style="background:#86abd0"></i></button><button data-p="sand" aria-pressed="false" data-ta="sand" aria-label="رملي"><i style="background:#e4d9ab"></i></button></div></div>
 <div class="opt"><span data-t="vibrate">اهتزاز عند الضغط</span><button class="tg" id="vib" aria-pressed="true" data-ta="vibrate" aria-label="اهتزاز عند الضغط"></button></div>
+<div class="opt"><span data-t="sound">صوت نقرة خفيف</span><button class="tg" id="snd" aria-pressed="false" data-ta="sound" aria-label="صوت نقرة خفيف"></button></div>
 <div class="opt"><span><span data-t="count">العدد</span> <b id="total">0</b></span><button class="btn" id="reset" data-t="reset">تصفير</button></div>
 </div>
 <div class="foot"><span class="sp"></span><button class="btn pri" id="sdone" data-t="done">تم</button></div>
@@ -345,11 +346,11 @@ const G=[
 
 
 const T={
-ar:{dev:'تطوير Cluster Labs · clusterlabs.net',pick:'اختر الأذكار',h1:'ذِكر — مسبحة إلكترونية هادئة',hint:'اضغط في أي مكان',settings:'الإعدادات',lang:'اللغة',repeat:'التكرار',each:'كل ضغطة',rotate:'التناوب',everyTap:'كل ضغطة',afterSet:'بعد كل مجموعة',colour:'اللون',vibrate:'اهتزاز عند الضغط',count:'العدد',reset:'تصفير',done:'تم',clear:'مسح',close:'إغلاق',choose:'اختر الذكر',about:'عن التطبيق',padLabel:'اضغط للذكر',sage:'أخضر هادئ',mist:'أزرق ضبابي',sand:'رملي',whatsapp:'واتساب',copy:'نسخ الرابط',copied:'تم النسخ',share:'مشاركة',
+ar:{sound:'صوت نقرة خفيف',dev:'تطوير Cluster Labs · clusterlabs.net',pick:'اختر الأذكار',h1:'ذِكر — مسبحة إلكترونية هادئة',hint:'اضغط في أي مكان',settings:'الإعدادات',lang:'اللغة',repeat:'التكرار',each:'كل ضغطة',rotate:'التناوب',everyTap:'كل ضغطة',afterSet:'بعد كل مجموعة',colour:'اللون',vibrate:'اهتزاز عند الضغط',count:'العدد',reset:'تصفير',done:'تم',clear:'مسح',close:'إغلاق',choose:'اختر الذكر',about:'عن التطبيق',padLabel:'اضغط للذكر',sage:'أخضر هادئ',mist:'أزرق ضبابي',sand:'رملي',whatsapp:'واتساب',copy:'نسخ الرابط',copied:'تم النسخ',share:'مشاركة',
  sel:n=>n+' مختارة',rotating:n=>n+' بالتناوب',
  sec:{q:'القرآن',s:'السنة',p:'الصلاة على النبي',n:'الأسماء الحسنى',r:'الراتب الحدادي',t:'أذكار الطريق'},
  msg:'ذِكر — مسبحة إلكترونية هادئة'},
-en:{dev:'Developed by Cluster Labs · clusterlabs.net',pick:'Choose your adhkar',h1:'Dhikr — a calm digital tasbih',hint:'Tap anywhere',settings:'Settings',lang:'Language',repeat:'Repeat each',each:'Each tap',rotate:'Rotate',everyTap:'Every tap',afterSet:'After each set',colour:'Colour',vibrate:'Vibrate on tap',count:'Count',reset:'Reset',done:'Done',clear:'Clear',close:'Close',choose:'Choose dhikr',about:'About',padLabel:'Tap to say the dhikr',sage:'Sage green',mist:'Mist blue',sand:'Soft sand',whatsapp:'WhatsApp',copy:'Copy link',copied:'Copied',share:'Share',
+en:{sound:'Soft click sound',dev:'Developed by Cluster Labs · clusterlabs.net',pick:'Choose your adhkar',h1:'Dhikr — a calm digital tasbih',hint:'Tap anywhere',settings:'Settings',lang:'Language',repeat:'Repeat each',each:'Each tap',rotate:'Rotate',everyTap:'Every tap',afterSet:'After each set',colour:'Colour',vibrate:'Vibrate on tap',count:'Count',reset:'Reset',done:'Done',clear:'Clear',close:'Close',choose:'Choose dhikr',about:'About',padLabel:'Tap to say the dhikr',sage:'Sage green',mist:'Mist blue',sand:'Soft sand',whatsapp:'WhatsApp',copy:'Copy link',copied:'Copied',share:'Share',
  sel:n=>n+' selected',rotating:n=>n+' rotating',
  sec:{q:'Qur’an',s:'Sunnah',p:'Salawat',n:'Beautiful Names',r:'Ratib al-Haddad',t:'Sufi awrad'},
  msg:'Dhikr — a calm digital tasbih'}
@@ -363,7 +364,7 @@ for(const g of G){
 const $=i=>document.getElementById(i);
 const root=document.documentElement,pad=$('pad'),K='dhikr.v1';
 const pageLang=root.dataset.pageLang;
-let S={sel:['subhan','hamd','tahlil'],n:1,pal:'sage',total:0,idx:0,rep:0,last:null,vib:true,rot:'tap',lang:null};
+let S={sel:['subhan','hamd','tahlil'],n:1,pal:'sage',total:0,idx:0,rep:0,last:null,vib:true,snd:false,rot:'tap',lang:null};
 const fresh={...S};
 const fmt=x=>x.toLocaleString('en');
 const words=a=>a.split(/\s+/).length;
@@ -410,14 +411,22 @@ function render(){
   for(const b of $('pal').children)b.setAttribute('aria-pressed',b.dataset.p===S.pal);
   for(const b of $('lng').children)b.setAttribute('aria-pressed',b.dataset.v===root.lang);
   $('vib').setAttribute('aria-pressed',!!S.vib);
+  $('snd').setAttribute('aria-pressed',!!S.snd);
   save();
 }
 
-// Haptics: Android uses a very short vibration; iPhone (no vibrate API) uses the system switch tick, which needs a finger-up gesture.
+// Feedback on each tap, fired from the click (a real user gesture, which phones require).
+// Android: short vibration. iPhone (iOS 18+): the system switch tick. Optional soft click sound for every device.
 const canVib=typeof navigator.vibrate==='function';
-const tick=(()=>{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);return()=>{try{l.click()}catch(e){}}})();
-let pendingTick=null;
-function haptic(done){if(!S.vib)return;if(canVib){try{navigator.vibrate(done?[10,60,10]:8)}catch(e){}}else pendingTick=done}
+function iosTick(){try{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);l.click();l.remove()}catch(e){}}
+let actx=null;
+function tone(t,f,v){const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+.035);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.07)}
+function clickSound(done){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume();const t=actx.currentTime+.005;tone(t,1500,.07);if(done)tone(t+.11,1100,.07)}catch(e){}}
+let lastDone=false;
+function feedback(done){
+  if(S.vib){if(canVib){try{navigator.vibrate(done?[18,80,18]:15)}catch(e){}}else{iosTick();if(done)setTimeout(iosTick,130)}}
+  if(S.snd)clickSound(done);
+}
 function pop(id,c='pop'){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
 function tap(){
   const d=cur();
@@ -427,7 +436,7 @@ function tap(){
   let done=false;
   if(S.n>1&&S.rep>=S.n){done=true;S.rep=0;ga('dhikr_set_complete',{goal:S.n,phrases:S.sel.length})}
   if(S.n===1||S.rot!=='set'||done)S.idx=(S.idx+1)%S.sel.length;
-  haptic(done);
+  lastDone=done;
   $('hint').style.opacity=0;
   render();
   if(done){count(S.n);if(S.rot==='set'&&S.sel.length>1)setTimeout(()=>{if(S.rep===0){S.last=null;render();pop('ar')}},900)}
@@ -438,12 +447,11 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')
 addEventListener('pagehide',flushTaps);
 
 pad.addEventListener('pointerdown',e=>{if(e.button>0)return;tap()});
-pad.addEventListener('pointerup',()=>{if(pendingTick===null)return;const d=pendingTick;pendingTick=null;tick();if(d)setTimeout(tick,110)});
-pad.addEventListener('pointercancel',()=>{pendingTick=null});
-pad.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)tap()}});
+pad.addEventListener('click',()=>feedback(lastDone));
+pad.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat){tap();feedback(lastDone)}}});
 document.addEventListener('keydown',e=>{
   const open=[...document.querySelectorAll('.sheet')].some(s=>!s.hidden);
-  if(e.key===' '&&!open&&document.activeElement===document.body){e.preventDefault();pad.focus();if(!e.repeat)tap()}
+  if(e.key===' '&&!open&&document.activeElement===document.body){e.preventDefault();pad.focus();if(!e.repeat){tap();feedback(lastDone)}}
   if(e.key==='Escape'&&open){if(!$('welcome').hidden){S.welcomed=true;save()}closeAll()}
 });
 
@@ -451,7 +459,8 @@ $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.pal=b.dataset.p;render();ga('set_colour',{colour:S.pal})});
 $('rot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rot=b.dataset.r;S.rep=0;render()});
 $('lng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===root.lang)return;S.lang=b.dataset.v;applyLang();render();ga('language_change',{language:S.lang})});
-$('vib').addEventListener('click',()=>{S.vib=!S.vib;render()});
+$('vib').addEventListener('click',()=>{S.vib=!S.vib;render();if(S.vib){if(canVib){try{navigator.vibrate(15)}catch(e){}}else iosTick()}});
+$('snd').addEventListener('click',()=>{S.snd=!S.snd;render();if(S.snd)clickSound(false);ga('set_sound',{on:S.snd})});
 $('reset').addEventListener('click',()=>{S.total=0;S.rep=0;S.idx=0;S.last=null;$('hint').style.opacity=1;render()});
 
 let draft=[];
