@@ -161,6 +161,13 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 .seg::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
 .seg button{flex:1 0 auto;min-height:40px;padding:0 12px;border-radius:99px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600}
+.seg input{flex:0 0 76px;width:76px;min-height:40px;border:0;border-radius:99px;background:transparent;color:var(--ink);font:500 16px Manrope,"IBM Plex Sans Arabic",sans-serif;text-align:center;padding:0 8px;-moz-appearance:textfield;outline:1.5px dashed color-mix(in srgb,var(--mute) 45%,transparent);outline-offset:-5px}
+.seg input::-webkit-outer-spin-button,.seg input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.seg input::placeholder{color:var(--mute);font-size:14px}
+.seg input:focus{outline:1.5px solid var(--acc)}
+.seg input.on{background:var(--card);outline:0;font-weight:600}
+#mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border-radius:24px;overflow:visible}
+#mode input{width:100%;flex:none}
 .cur{flex:1;text-align:start;min-height:64px;padding:8px 18px;border-radius:20px;background:var(--card);display:flex;align-items:center;gap:12px}
 .cur b{flex:1;margin:0;font:700 21px/1.7 Amiri,serif;direction:rtl;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cur span{font-size:14px;color:var(--mute);white-space:nowrap}
@@ -186,7 +193,7 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 <div class="scr">
 <div class="opt col"><span data-t="lang">اللغة</span><div class="seg" id="lng" role="group" aria-label="Language"><button data-v="ar" aria-pressed="true">العربية</button><button data-v="en" aria-pressed="false">English</button></div></div>
 <div class="opt col"><span data-t="pick">اختر الأذكار</span><button class="cur" id="choose"><b id="curtxt"></b><span id="curn"></span><span class="chev" aria-hidden="true">›</span></button></div>
-<div class="opt col"><span data-t="repeat">التكرار</span><div class="seg" id="mode" role="group"><button data-n="1" aria-pressed="true" data-t="each">كل ضغطة</button><button data-n="33" aria-pressed="false">33</button><button data-n="100" aria-pressed="false">100</button><button data-n="1000" aria-pressed="false">1,000</button><button data-n="10000" aria-pressed="false">10,000</button></div></div>
+<div class="opt col"><span data-t="repeat">التكرار</span><div class="seg" id="mode" role="group"><button data-n="1" aria-pressed="true" data-t="each">كل ضغطة</button><button data-n="33" aria-pressed="false">33</button><button data-n="100" aria-pressed="false">100</button><button data-n="1000" aria-pressed="false">1,000</button><button data-n="10000" aria-pressed="false">10,000</button><input id="custom" type="number" inputmode="numeric" min="2" max="1000000" step="1" placeholder="عدد" data-tp="customPh" aria-label="عدد مخصص" data-ta="customLb"></div></div>
 <div class="opt col" id="rotrow"><span data-t="rotate">التناوب</span><div class="seg" id="rot" role="group"><button data-r="tap" aria-pressed="true" data-t="everyTap">كل ضغطة</button><button data-r="set" aria-pressed="false" data-t="afterSet">بعد كل مجموعة</button></div></div>
 <div class="opt"><span data-t="colour">اللون</span><div class="pal" id="pal" role="group"><button data-p="sage" aria-pressed="true" data-ta="sage" aria-label="أخضر هادئ"><i style="background:#7fb596"></i></button><button data-p="mist" aria-pressed="false" data-ta="mist" aria-label="أزرق ضبابي"><i style="background:#86abd0"></i></button><button data-p="sand" aria-pressed="false" data-ta="sand" aria-label="رملي"><i style="background:#e4d9ab"></i></button></div></div>
 <div class="opt"><span data-t="vibrate">اهتزاز عند الضغط</span><button class="tg" id="vib" aria-pressed="true" data-ta="vibrate" aria-label="اهتزاز عند الضغط"></button></div>
@@ -273,11 +280,11 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 {
 /*DATA*/
 const T={
-ar:{sound:'صوت نقرة خفيف',dev:'تطوير Cluster Labs · clusterlabs.net',pick:'اختر الأذكار',h1:'ذِكر — مسبحة إلكترونية هادئة',hint:'اضغط في أي مكان',settings:'الإعدادات',lang:'اللغة',repeat:'التكرار',each:'كل ضغطة',rotate:'التناوب',everyTap:'كل ضغطة',afterSet:'بعد كل مجموعة',colour:'اللون',vibrate:'اهتزاز عند الضغط',count:'العدد',reset:'تصفير',done:'تم',clear:'مسح',close:'إغلاق',choose:'اختر الذكر',about:'عن التطبيق',padLabel:'اضغط للذكر',sage:'أخضر هادئ',mist:'أزرق ضبابي',sand:'رملي',whatsapp:'واتساب',copy:'نسخ الرابط',copied:'تم النسخ',share:'مشاركة',
+ar:{customPh:'عدد',customLb:'عدد مخصص',sound:'صوت نقرة خفيف',dev:'تطوير Cluster Labs · clusterlabs.net',pick:'اختر الأذكار',h1:'ذِكر — مسبحة إلكترونية هادئة',hint:'اضغط في أي مكان',settings:'الإعدادات',lang:'اللغة',repeat:'التكرار',each:'كل ضغطة',rotate:'التناوب',everyTap:'كل ضغطة',afterSet:'بعد كل مجموعة',colour:'اللون',vibrate:'اهتزاز عند الضغط',count:'العدد',reset:'تصفير',done:'تم',clear:'مسح',close:'إغلاق',choose:'اختر الذكر',about:'عن التطبيق',padLabel:'اضغط للذكر',sage:'أخضر هادئ',mist:'أزرق ضبابي',sand:'رملي',whatsapp:'واتساب',copy:'نسخ الرابط',copied:'تم النسخ',share:'مشاركة',
  sel:n=>n+' مختارة',rotating:n=>n+' بالتناوب',
  sec:{q:'القرآن',s:'السنة',p:'الصلاة على النبي',n:'الأسماء الحسنى',r:'الراتب الحدادي',t:'أذكار الطريق'},
  msg:'ذِكر — مسبحة إلكترونية هادئة'},
-en:{sound:'Soft click sound',dev:'Developed by Cluster Labs · clusterlabs.net',pick:'Choose your adhkar',h1:'Dhikr — a calm digital tasbih',hint:'Tap anywhere',settings:'Settings',lang:'Language',repeat:'Repeat each',each:'Each tap',rotate:'Rotate',everyTap:'Every tap',afterSet:'After each set',colour:'Colour',vibrate:'Vibrate on tap',count:'Count',reset:'Reset',done:'Done',clear:'Clear',close:'Close',choose:'Choose dhikr',about:'About',padLabel:'Tap to say the dhikr',sage:'Sage green',mist:'Mist blue',sand:'Soft sand',whatsapp:'WhatsApp',copy:'Copy link',copied:'Copied',share:'Share',
+en:{customPh:'Custom',customLb:'Custom count',sound:'Soft click sound',dev:'Developed by Cluster Labs · clusterlabs.net',pick:'Choose your adhkar',h1:'Dhikr — a calm digital tasbih',hint:'Tap anywhere',settings:'Settings',lang:'Language',repeat:'Repeat each',each:'Each tap',rotate:'Rotate',everyTap:'Every tap',afterSet:'After each set',colour:'Colour',vibrate:'Vibrate on tap',count:'Count',reset:'Reset',done:'Done',clear:'Clear',close:'Close',choose:'Choose dhikr',about:'About',padLabel:'Tap to say the dhikr',sage:'Sage green',mist:'Mist blue',sand:'Soft sand',whatsapp:'WhatsApp',copy:'Copy link',copied:'Copied',share:'Share',
  sel:n=>n+' selected',rotating:n=>n+' rotating',
  sec:{q:'Qur’an',s:'Sunnah',p:'Salawat',n:'Beautiful Names',r:'Ratib al-Haddad',t:'Sufi awrad'},
  msg:'Dhikr — a calm digital tasbih'}
@@ -305,6 +312,7 @@ function applyLang(){
   root.lang=L;root.dir=L==='ar'?'rtl':'ltr';
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=tx[e.dataset.t];
   for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',tx[e.dataset.ta]);
+  for(const e of document.querySelectorAll('[data-tp]'))e.placeholder=tx[e.dataset.tp];
   $('tabs').innerHTML=G.map(g=>`<button data-k="${g.k}">${tx.sec[g.k]}</button>`).join('');
   $('wa').href='https://wa.me/?text='+encodeURIComponent(tx.msg+'\n'+URL0);
   try{gtag('set','user_properties',{ui_language:L})}catch(_){}
@@ -322,7 +330,7 @@ function count(r){
 }
 function render(){
   S.sel=S.sel.filter(i=>by[i]);if(!S.sel.length)S.sel=[...fresh.sel];
-  if(![1,33,100,1000,10000].includes(S.n))S.n=1;
+  S.n=Math.round(+S.n)||1;if(S.n<1||S.n>1000000)S.n=1;
   if(S.idx>=S.sel.length){S.idx=0;S.rep=0}
   root.dataset.pal=S.pal;
   show(S.last&&by[S.last]?by[S.last]:cur());
@@ -334,7 +342,9 @@ function render(){
   $('dots').innerHTML=S.sel.length>1&&S.sel.length<=24?S.sel.map((_,i)=>`<i${i===shown?' class="on"':''}></i>`).join(''):'';
   $('rotrow').hidden=!(S.sel.length>1&&S.n>1);
   for(const b of $('rot').children)b.setAttribute('aria-pressed',b.dataset.r===S.rot);
-  for(const b of $('mode').children)b.setAttribute('aria-pressed',+b.dataset.n===S.n);
+  const preset=[1,33,100,1000,10000].includes(S.n);
+  for(const b of $('mode').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.n===S.n);
+  const ci=$('custom');ci.classList.toggle('on',!preset);if(document.activeElement!==ci)ci.value=preset?'':S.n;
   for(const b of $('pal').children)b.setAttribute('aria-pressed',b.dataset.p===S.pal);
   for(const b of $('lng').children)b.setAttribute('aria-pressed',b.dataset.v===root.lang);
   $('vib').setAttribute('aria-pressed',!!S.vib);
@@ -390,6 +400,10 @@ document.addEventListener('keydown',e=>{
 });
 
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.n=+b.dataset.n;S.rep=0;S.last=null;render();ga('set_goal',{goal:S.n})});
+function setCustom(){const ci=$('custom'),v=Math.round(+ci.value);if(v>=2&&v<=1000000){if(v!==S.n){S.n=v;S.rep=0;S.last=null;ga('set_goal',{goal:v,custom:true})}}else ci.value='';render()}
+$('custom').addEventListener('change',setCustom);
+$('custom').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}e.stopPropagation()});
+$('custom').addEventListener('blur',setCustom);
 $('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.pal=b.dataset.p;render();ga('set_colour',{colour:S.pal})});
 $('rot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rot=b.dataset.r;S.rep=0;render()});
 $('lng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===root.lang)return;S.lang=b.dataset.v;applyLang();render();ga('language_change',{language:S.lang})});
