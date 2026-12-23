@@ -429,12 +429,12 @@ const G=[
 ];
 
 const T={
-ar:{swipe:'اسحب يمينًا ويسارًا لتصفّح الأقسام',prev:'السابق',next:'التالي',customPh:'ادخل العدد',customLb:'عدد مخصص',sound:'صوت نقرة خفيف',dev:'تطوير Cluster Labs · clusterlabs.net',pick:'اختر الأذكار',h1:'ذِكر — مسبحة إلكترونية هادئة',hint:'اضغط في أي مكان',settings:'الإعدادات',lang:'اللغة',repeat:'التكرار',each:'كل ضغطة',rotate:'التناوب',everyTap:'كل ضغطة',afterSet:'بعد كل مجموعة',colour:'اللون',vibrate:'اهتزاز عند الضغط',count:'العدد',reset:'تصفير',done:'تم',clear:'مسح',close:'إغلاق',choose:'اختر الذكر',about:'عن التطبيق',padLabel:'اضغط للذكر',sage:'أخضر هادئ',mist:'أزرق ضبابي',sand:'رملي',whatsapp:'واتساب',copy:'نسخ الرابط',copied:'تم النسخ',share:'مشاركة',
+ar:{tab:{r:'الراتب الشهير'},swipe:'اسحب يمينًا ويسارًا لتصفّح الأقسام',prev:'السابق',next:'التالي',customPh:'ادخل العدد',customLb:'عدد مخصص',sound:'صوت نقرة خفيف',dev:'تطوير Cluster Labs · clusterlabs.net',pick:'اختر الأذكار',h1:'ذِكر — مسبحة إلكترونية هادئة',hint:'اضغط في أي مكان',settings:'الإعدادات',lang:'اللغة',repeat:'التكرار',each:'كل ضغطة',rotate:'التناوب',everyTap:'كل ضغطة',afterSet:'بعد كل مجموعة',colour:'اللون',vibrate:'اهتزاز عند الضغط',count:'العدد',reset:'تصفير',done:'تم',clear:'مسح',close:'إغلاق',choose:'اختر الذكر',about:'عن التطبيق',padLabel:'اضغط للذكر',sage:'أخضر هادئ',mist:'أزرق ضبابي',sand:'رملي',whatsapp:'واتساب',copy:'نسخ الرابط',copied:'تم النسخ',share:'مشاركة',
  sel:n=>n+' مختارة',rotating:n=>n+' بالتناوب',
  sec:{q:'القرآن',s:'السنة',p:'الصلاة على النبي',n:'الأسماء الحسنى',m:'الصباح والمساء',h:'الحفظ والتحصين',f:'الشفاء',k:'الكرب والهم',z:'الرزق والتيسير',r:'مختارات من الراتب الشهير للإمام عبد الله بن علوي الحداد',t:'أذكار أخرى',c:'أذكاري الخاصة'},
  addPh:'اكتب ذكرك الخاص',add:'إضافة',del:'حذف',
  msg:'ذِكر — مسبحة إلكترونية هادئة'},
-en:{swipe:'Swipe left and right to browse sections',prev:'Previous',next:'Next',customPh:'Custom',customLb:'Custom count',sound:'Soft click sound',dev:'Developed by Cluster Labs · clusterlabs.net',pick:'Choose your adhkar',h1:'Dhikr — a calm digital tasbih',hint:'Tap anywhere',settings:'Settings',lang:'Language',repeat:'Repeat each',each:'Each tap',rotate:'Rotate',everyTap:'Every tap',afterSet:'After each set',colour:'Colour',vibrate:'Vibrate on tap',count:'Count',reset:'Reset',done:'Done',clear:'Clear',close:'Close',choose:'Choose dhikr',about:'About',padLabel:'Tap to say the dhikr',sage:'Sage green',mist:'Mist blue',sand:'Soft sand',whatsapp:'WhatsApp',copy:'Copy link',copied:'Copied',share:'Share',
+en:{tab:{r:'The Ratib'},swipe:'Swipe left and right to browse sections',prev:'Previous',next:'Next',customPh:'Custom',customLb:'Custom count',sound:'Soft click sound',dev:'Developed by Cluster Labs · clusterlabs.net',pick:'Choose your adhkar',h1:'Dhikr — a calm digital tasbih',hint:'Tap anywhere',settings:'Settings',lang:'Language',repeat:'Repeat each',each:'Each tap',rotate:'Rotate',everyTap:'Every tap',afterSet:'After each set',colour:'Colour',vibrate:'Vibrate on tap',count:'Count',reset:'Reset',done:'Done',clear:'Clear',close:'Close',choose:'Choose dhikr',about:'About',padLabel:'Tap to say the dhikr',sage:'Sage green',mist:'Mist blue',sand:'Soft sand',whatsapp:'WhatsApp',copy:'Copy link',copied:'Copied',share:'Share',
  sel:n=>n+' selected',rotating:n=>n+' rotating',
  sec:{q:'Qur’an',s:'Sunnah',p:'Salawat',n:'Beautiful Names',m:'Morning & evening',h:'Protection',f:'Healing',k:'Relief',z:'Provision & ease',r:'Selections from the renowned Ratib of Imam Abdullah ibn Alawi al-Haddad',t:'Other adhkar',c:'My own adhkar'},
  addPh:'Write your own dhikr',add:'Add',del:'Remove',
@@ -468,7 +468,7 @@ function applyLang(){
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=tx[e.dataset.t];
   for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',tx[e.dataset.ta]);
   for(const e of document.querySelectorAll('[data-tp]'))e.placeholder=tx[e.dataset.tp];
-  $('tabs').innerHTML=G.map(g=>`<button data-k="${g.k}">${tx.sec[g.k]}</button>`).join('');
+  $('tabs').innerHTML=G.map(g=>`<button data-k="${g.k}">${(tx.tab||{})[g.k]||tx.sec[g.k]}</button>`).join('');
   $('wa').href='https://wa.me/?text='+encodeURIComponent(tx.msg+'\n'+URL0);
   try{gtag('set','user_properties',{ui_language:L})}catch(_){}
 }
