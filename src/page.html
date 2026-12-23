@@ -464,7 +464,7 @@ if(navigator.share){$('nshare').hidden=false;$('nshare').addEventListener('click
 function start(data){
   try{const v=JSON.parse(localStorage.getItem(K)||'null');if(v)Object.assign(S,v)}catch(e){}
   syncMine();
-  S.sel=S.sel.map(i=>({h_falaq:'q_falaq',h_nas:'q_nas'})[i]||i);
+  S.sel=S.sel.map(i=>({h_falaq:'q_falaq',h_nas:'q_nas',h_kursi:'q_kursi'})[i]||i);
   if(data&&data.sel)Object.assign(S,data);
   if(pageLang==='en'&&!S.lang)S.lang='en';
   applyLang();render();
