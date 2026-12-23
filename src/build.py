@@ -42,18 +42,8 @@ def render(v):
 (ROOT / "en").mkdir(exist_ok=True)
 (ROOT / "en" / "index.html").write_text(render(LANGS["en"]), encoding="utf-8")
 
-# Icons from the Cluster Labs logo (vector), drawn with cairosvg.
 import cairosvg
 from PIL import Image
-logo_path = (SRC / "cl-logo-path.txt").read_text().strip()
-
-def icon(size, bg=None, pad=0.0, color="#000000"):
-    inner = 640 * (1 - 2 * pad)
-    off = 640 * pad
-    rect = f'<rect width="640" height="640" fill="{bg}"/>' if bg else ""
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">{rect}'
-           f'<g transform="translate({off} {off}) scale({inner/640})"><path fill="{color}" d="{logo_path}"/></g></svg>')
-    return cairosvg.svg2png(bytestring=svg.encode(), output_width=size, output_height=size)
 
 def save(name, png):
     (ROOT / name).write_bytes(png)
@@ -87,8 +77,6 @@ save("icon-512.png", star(512, rounded=False, pad=0.16)[1])
 save("icon-maskable-512.png", star(512, rounded=False, pad=0.24)[1])
 import io
 Image.open(io.BytesIO(fav(64)[1])).convert("RGBA").save(ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
-# Cluster Labs logo, used only for the credit line in About.
-save("cl-logo.png", icon(64, pad=0.02))
 
 manifest = {
     "name": "ذِكر · Dhikr",

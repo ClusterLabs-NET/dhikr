@@ -1,5 +1,5 @@
 // ذِكر · Dhikr — network first, falls back to the last copy so the app opens offline.
-const CACHE = 'dhikr-v3';
+const CACHE = 'dhikr-v4';
 const CORE = ['/', '/en/', '/manifest.webmanifest', '/favicon-32.png', '/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
