@@ -329,7 +329,10 @@ const words=a=>a.split(/\s+/).length;
 const ga=(e,p)=>{try{gtag('event',e,p||{})}catch(_){}};
 let tx=T.ar,sessionTaps=0,repsBy={};
 const plain=a=>a.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/\s+/g,' ').trim();
-const dinfo=d=>d.k==='c'?{dhikr_id:'custom',dhikr_name:'custom',dhikr_section:'custom'}:{dhikr_id:d.id,dhikr_name:plain(d.a).slice(0,100),dhikr_section:T.en.sec[d.k]||d.k};
+const dname=d=>d.k==='c'?'My own dhikr':plain(d.a).slice(0,100);
+const dinfo=d=>({dhikr_name:dname(d),dhikr_section:d.k==='c'?'My own adhkar':(T.en.sec[d.k]||d.k)});
+const LBL={sage:'Sage green',mist:'Mist blue',sand:'Sand',tap:'Every tap',set:'After each set',ar:'Arabic',en:'English'};
+const goalLbl=n=>n===1?'Each tap':String(n);
 
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function cur(){return by[S.sel[S.idx%S.sel.length]]}
@@ -341,7 +344,7 @@ function applyLang(){
   for(const e of document.querySelectorAll('[data-tp]'))e.placeholder=tx[e.dataset.tp];
   $('tabs').innerHTML=G.map(g=>`<button data-k="${g.k}">${(tx.tab||{})[g.k]||tx.sec[g.k]}</button>`).join('');
   $('wa').href='https://wa.me/?text='+encodeURIComponent(tx.msg+'\n'+URL0);
-  try{gtag('set','user_properties',{ui_language:L})}catch(_){}
+  try{gtag('set','user_properties',{ui_language:LBL[L]})}catch(_){}
 }
 function show(d){
   const ar=$('ar'),w=words(d.a);ar.textContent=d.a;
@@ -402,10 +405,10 @@ function pop(id,c='pop'){const e=$(id);e.classList.remove(c);void e.offsetWidth;
 function tap(){
   const d=cur();
   S.total++;S.rep++;S.last=d.id;repsBy[d.id]=(repsBy[d.id]||0)+1;
-  if(++sessionTaps===1)ga('dhikr_start',{phrases:S.sel.length,goal:S.n});
+  if(++sessionTaps===1)ga('dhikr_start',{phrases:S.sel.length,goal:goalLbl(S.n)});
   const st=pad.querySelector('.star');st.classList.remove('pulse');void st.offsetWidth;st.classList.add('pulse');
   let done=false;
-  if(S.n>1&&S.rep>=S.n){done=true;S.rep=0;ga('dhikr_set_complete',{goal:S.n,phrases:S.sel.length})}
+  if(S.n>1&&S.rep>=S.n){done=true;S.rep=0;ga('dhikr_set_complete',{goal:goalLbl(S.n),phrases:S.sel.length})}
   if(S.n===1||S.rot!=='set'||done)S.idx=(S.idx+1)%S.sel.length;
   lastDone=done;
   $('hint').style.opacity=0;
@@ -432,17 +435,17 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&open){if(!$('welcome').hidden){S.welcomed=true;save()}closeAll()}
 });
 
-$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.n=+b.dataset.n;S.rep=0;S.last=null;render();ga('set_goal',{goal:S.n,custom:'no'})});
-function setCustom(){const ci=$('custom'),v=Math.round(toNum(ci.value));if(v>=2&&v<=1000000){if(v!==S.n){S.n=v;S.rep=0;S.last=null;ga('set_goal',{goal:v,custom:'yes'})}}else ci.value='';render()}
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.n=+b.dataset.n;S.rep=0;S.last=null;render();ga('set_goal',{goal:goalLbl(S.n),custom:'No'})});
+function setCustom(){const ci=$('custom'),v=Math.round(toNum(ci.value));if(v>=2&&v<=1000000){if(v!==S.n){S.n=v;S.rep=0;S.last=null;ga('set_goal',{goal:goalLbl(v),custom:'Yes'})}}else ci.value='';render()}
 $('custom').addEventListener('change',setCustom);
 $('custom').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}e.stopPropagation()});
 $('custom').addEventListener('blur',setCustom);
 $('custom').addEventListener('input',e=>{const i=e.target,v=i.value.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[^0-9]/g,'').slice(0,7);if(v!==i.value)i.value=v});
-$('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.pal=b.dataset.p;render();ga('set_colour',{colour:S.pal})});
-$('rot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rot=b.dataset.r;S.rep=0;render();ga('set_rotation',{rotation:S.rot})});
-$('lng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===root.lang)return;S.lang=b.dataset.v;applyLang();render();ga('language_change',{language:S.lang})});
-$('vib').addEventListener('click',()=>{S.vib=!S.vib;render();ga('set_vibrate',{state:S.vib?'on':'off'});if(S.vib){if(canVib){try{navigator.vibrate(15)}catch(e){}}else iosTick()}});
-$('snd').addEventListener('click',()=>{S.snd=!S.snd;render();if(S.snd)clickSound(false);ga('set_sound',{state:S.snd?'on':'off'})});
+$('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.pal=b.dataset.p;render();ga('set_colour',{colour:LBL[S.pal]})});
+$('rot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rot=b.dataset.r;S.rep=0;render();ga('set_rotation',{rotation:LBL[S.rot]})});
+$('lng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===root.lang)return;S.lang=b.dataset.v;applyLang();render();ga('language_change',{language:LBL[S.lang]})});
+$('vib').addEventListener('click',()=>{S.vib=!S.vib;render();ga('set_vibrate',{state:S.vib?'Vibration on':'Vibration off'});if(S.vib){if(canVib){try{navigator.vibrate(15)}catch(e){}}else iosTick()}});
+$('snd').addEventListener('click',()=>{S.snd=!S.snd;render();if(S.snd)clickSound(false);ga('set_sound',{state:S.snd?'Sound on':'Sound off'})});
 $('reset').addEventListener('click',()=>{S.total=0;S.rep=0;S.idx=0;S.last=null;$('hint').style.opacity=1;render()});
 
 let draft=[];
@@ -471,12 +474,12 @@ function addMine(){const i=$('newd'),a=i.value.replace(/\s+/g,' ').trim().slice(
 $('list').addEventListener('keydown',e=>{if(e.target.id!=='newd')return;e.stopPropagation();if(e.key==='Enter'&&!e.isComposing){e.preventDefault();addMine()}});
 $('list').addEventListener('click',e=>{if(e.target.closest('#addd')){addMine();return}const x=e.target.closest('[data-del]');if(x){const id=x.dataset.del;S.mine=S.mine.filter(m=>m.id!==id);delete by[id];ga('remove_custom_dhikr',{my_adhkar:S.mine.length});syncMine();draft=draft.filter(d=>d!==id);if(S.sel.includes(id)){S.sel=S.sel.filter(d=>d!==id);S.idx=0;S.rep=0;S.last=null;render()}else save();drawList();return}const b=e.target.closest('[data-id]');if(!b)return;const id=b.dataset.id,k=draft.indexOf(id);k>-1?draft.splice(k,1):draft.push(id);drawList()});
 $('clear').addEventListener('click',()=>{draft=[];drawList()});
-$('done').addEventListener('click',()=>{if(!draft.length)return;S.sel=draft;S.idx=0;S.rep=0;S.last=null;render();ga('select_dhikr',{phrases:S.sel.length,dhikr_ids:S.sel.slice(0,8).join(',').slice(0,100)});for(const id of S.sel.slice(0,20))ga('dhikr_selected',dinfo(by[id]));$('sheet').hidden=true;$('settings').hidden=false;$('choose').focus()});
+$('done').addEventListener('click',()=>{if(!draft.length)return;S.sel=draft;S.idx=0;S.rep=0;S.last=null;render();ga('select_dhikr',{phrases:S.sel.length,dhikr_ids:S.sel.slice(0,8).map(i=>dname(by[i])).join(' · ').slice(0,100)});for(const id of S.sel.slice(0,20))ga('dhikr_selected',dinfo(by[id]));$('sheet').hidden=true;$('settings').hidden=false;$('choose').focus()});
 for(const s of document.querySelectorAll('.sheet'))s.addEventListener('click',e=>{if(e.target===s){if(s.id==='welcome'){S.welcomed=true;save()}closeAll()}});
-$('wa').addEventListener('click',()=>ga('share',{method:'whatsapp'}));
+$('wa').addEventListener('click',()=>ga('share',{method:'WhatsApp'}));
 $('enter').addEventListener('click',()=>{S.welcomed=true;save();$('welcome').hidden=true;pad.focus();ga('welcome_enter')});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(URL0);$('copy').textContent=tx.copied;setTimeout(()=>$('copy').textContent=tx.copy,1600);ga('share',{method:'copy_link'})}catch(e){}});
-if(navigator.share){$('nshare').hidden=false;$('nshare').addEventListener('click',async()=>{try{await navigator.share({title:'ذِكر · Dhikr',text:tx.msg,url:URL0});ga('share',{method:'native'})}catch(e){}})}
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(URL0);$('copy').textContent=tx.copied;setTimeout(()=>$('copy').textContent=tx.copy,1600);ga('share',{method:'Copy link'})}catch(e){}});
+if(navigator.share){$('nshare').hidden=false;$('nshare').addEventListener('click',async()=>{try{await navigator.share({title:'ذِكر · Dhikr',text:tx.msg,url:URL0});ga('share',{method:'Phone share menu'})}catch(e){}})}
 
 function start(data){
   try{const v=JSON.parse(localStorage.getItem(K)||'null');if(v)Object.assign(S,v)}catch(e){}
