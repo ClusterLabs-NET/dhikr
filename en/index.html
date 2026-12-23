@@ -84,6 +84,12 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 #pad{position:relative;flex:1;background:var(--bg);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:grid;place-items:center;outline:0;cursor:pointer}
 .star{position:absolute;width:min(78%,440px);aspect-ratio:1;color:var(--acc);opacity:.12;pointer-events:none}
 .star.pulse{animation:pulse .6s ease-out}
+.ring{position:absolute;width:min(78%,440px);aspect-ratio:1;pointer-events:none;opacity:0;transition:opacity .4s}
+.ring.on{opacity:1}
+.ring circle{fill:none;stroke-width:1.4}
+.ring .tr{stroke:var(--ink);opacity:.1}
+.ring .fl{stroke:light-dark(#c39a2c,#e2c46e);stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset .35s cubic-bezier(.2,.7,.3,1)}
+.ring.snap .fl{transition:none}
 @keyframes pulse{0%{transform:scale(1);opacity:.22}100%{transform:scale(1.04);opacity:.12}}
 .now{position:relative;text-align:center;padding:24px;pointer-events:none;max-width:580px}
 #ar{margin:0;font-size:clamp(36px,8vw,64px);line-height:1.6;font-weight:700}
@@ -103,9 +109,9 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 </style>
 <section id="pad" tabindex="0" aria-label="اضغط للذكر" data-ta="padLabel">
 <svg class="star" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width=".7" aria-hidden="true"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="19"/><circle cx="50" cy="50" r="42.4"/></svg>
+<svg class="ring" id="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="47"/><circle class="fl" id="ringfl" cx="50" cy="50" r="47" pathLength="100" transform="rotate(-90 50 50)"/></svg>
 <div class="now"><p id="ar" class="ar">سُبْحَانَ اللهِ</p><p id="cnt">0</p><p id="dots" aria-hidden="true"></p></div>
 <p class="hint" id="hint" data-t="hint">اضغط في أي مكان</p>
-<div id="bar"></div>
 </section>
 </main>
 
@@ -365,7 +371,10 @@ function show(d){
 }
 function count(r){
   $('cnt').innerHTML=S.n>1?fmt(r)+' <small>/ '+fmt(S.n)+'</small>':fmt(S.total);
-  $('bar').style.width=S.n>1?(r/S.n*100)+'%':'0';
+  const ring=$('ring'),f=$('ringfl'),v=S.n>1?r/S.n*100:0,prev=+f.dataset.v||0;
+  ring.classList.toggle('on',S.n>1);
+  if(v<prev){ring.classList.add('snap');f.style.strokeDashoffset=100-v;void f.getBoundingClientRect();ring.classList.remove('snap')}else f.style.strokeDashoffset=100-v;
+  f.dataset.v=v;
 }
 function render(){
   S.sel=S.sel.filter(i=>by[i]);if(!S.sel.length)S.sel=[...fresh.sel];
