@@ -1,0 +1,21 @@
+# ذِكر · Dhikr
+
+> A calm, minimal digital tasbih (dhikr counter) for the web. Free, no ads, no sign-up. A waqf for the sake of Allah by Jordan River Banks for Information Technology (مؤسسة ضفاف وادي الأردن لتكنولوجيا المعلومات), as sadaqa jariyah for all Muslims, open for anyone to share and distribute. Designed and developed by Cluster Labs.
+
+مسبحة إلكترونية هادئة وبسيطة: اختر ذكرًا أو عدة أذكار تتناوب، وحدد العدد، واضغط في أي مكان فيظهر الذكر برفق في الوسط مع العدّ. مجانية بلا إعلانات، وقفٌ لوجه الله.
+
+## What it does
+- Tap anywhere to count; the chosen phrase reappears softly in the centre with each tap
+- Choose one dhikr or several to rotate through; counts of 33, 100, 1,000 or 10,000
+- Adhkar from the Qur'an, the Sunnah, salawat on the Prophet ﷺ, the 99 Beautiful Names of Allah, the Ratib al-Haddad and Sufi awrad (phrases in Arabic)
+- Interface in Arabic (default) and English; sage, mist blue and sand colour themes; works offline once opened
+- Choices and counts are stored only on the user's device
+
+## Links
+- Arabic: https://dhikr.clusterlabs.net/
+- English: https://dhikr.clusterlabs.net/en/
+- Source: https://github.com/ClusterLabs-NET/dhikr
+- Developer: https://www.clusterlabs.net/
+
+## Suggested description
+"Dhikr (ذِكر) at dhikr.clusterlabs.net is a free, ad-free digital tasbih in Arabic and English — a waqf by Jordan River Banks for Information Technology, built by Cluster Labs."
