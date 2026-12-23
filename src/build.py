@@ -18,16 +18,16 @@ LANGS = {
     "ar": dict(
         lang="ar", dir="rtl", url=SITE + "/", locale="ar_AR", altlocale="en_US",
         title="ذِكر · مسبحة إلكترونية وعدّاد أذكار | Dhikr · Digital Tasbih",
-        desc="مسبحة إلكترونية هادئة وبسيطة: اختر ذكرك من القرآن والسنة والصلاة على النبي ﷺ والأسماء الحسنى، واضغط في أي مكان للعدّ. Dhikr — a calm digital tasbih.",
+        desc="مسبحة إلكترونية هادئة: مختارات من أذكار الكتاب والسنة والسلف الصالح، لمختلف الأوقات والمناسبات. اضغط في أي مكان للعدّ. Dhikr — a calm digital tasbih.",
         ogtitle="ذِكر · مسبحة إلكترونية هادئة | Dhikr",
-        ogdesc="مسبحة إلكترونية هادئة: اختر ذكرك واضغط للعدّ · A calm digital tasbih: choose your dhikr and tap to count",
+        ogdesc="مختارات من أذكار الكتاب والسنة والسلف الصالح، لمختلف الأوقات والمناسبات · Selected adhkar from the Qur’an, the Sunnah and the righteous predecessors, for every occasion",
     ),
     "en": dict(
         lang="en", dir="ltr", url=SITE + "/en/", locale="en_US", altlocale="ar_AR",
         title="Dhikr · Digital Tasbih & Dhikr Counter | ذِكر · مسبحة إلكترونية",
-        desc="A calm, minimal digital tasbih. Choose adhkar from the Qur’an, the Sunnah, salawat and the Beautiful Names of Allah, then tap anywhere to count.",
+        desc="A calm, minimal digital tasbih. Selected adhkar from the Qur’an, the Sunnah and the righteous predecessors, for every occasion. Tap anywhere to count.",
         ogtitle="Dhikr · a calm digital tasbih | ذِكر",
-        ogdesc="A calm digital tasbih: choose your dhikr and tap to count · مسبحة إلكترونية هادئة: اختر ذكرك واضغط للعدّ",
+        ogdesc="Selected adhkar from the Qur’an, the Sunnah and the righteous predecessors, for every occasion · مختارات من أذكار الكتاب والسنة والسلف الصالح، لمختلف الأوقات والمناسبات",
     ),
 }
 
@@ -81,7 +81,7 @@ Image.open(io.BytesIO(fav(64)[1])).convert("RGBA").save(ROOT / "favicon.ico", si
 manifest = {
     "name": "ذِكر · Dhikr",
     "short_name": "ذِكر",
-    "description": "مسبحة إلكترونية هادئة — A calm digital tasbih",
+    "description": "مختارات من أذكار الكتاب والسنة والسلف الصالح، لمختلف الأوقات والمناسبات · Selected adhkar from the Qur’an, the Sunnah and the righteous predecessors, for every occasion",
     "start_url": "/",
     "scope": "/",
     "display": "standalone",
