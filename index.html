@@ -221,9 +221,6 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 <h3>الأذكار</h3>
 <p>من القرآن الكريم، والسنة النبوية، والصلاة على النبي ﷺ، والأسماء الحسنى، والراتب الحدادي، وأذكار الطريق.</p>
 <div class="waqf"><p><b>وقفٌ لوجه الله تعالى</b> من مؤسسة ضفاف وادي الأردن لتكنولوجيا المعلومات، صدقةً جاريةً للأمة ولنفع الناس جميعًا. مجاني بلا إعلانات، ومتاح للجميع للاستخدام والنشر والتوزيع.</p></div>
-<h3>التطوير</h3>
-<p>صمّمه وطوّره فريق Cluster Labs.</p>
-<p><a class="lk" href="https://www.clusterlabs.net/" target="_blank" rel="noopener">clusterlabs.net</a></p>
 <h3>الخصوصية</h3>
 <p>اختياراتك وعدّادك محفوظة على جهازك فقط. نستخدم إحصاءات مجهولة الهوية لمعرفة عدد المستخدمين وتحسين التطبيق.</p>
 <p class="du">لا تنسونا من صالح دعائكم</p>
@@ -233,9 +230,6 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 <h3>The adhkar</h3>
 <p>From the Qur’an, the Sunnah, salawat on the Prophet ﷺ, the Beautiful Names of Allah, the Ratib al-Haddad and Sufi awrad. Phrases are shown in Arabic.</p>
 <div class="waqf"><p><b>A waqf for the sake of Allah</b> by Jordan Valley Banks for Information Technology — sadaqa jariyah for the Ummah and for the benefit of all people. Free, with no ads, and open for everyone to use, share and distribute.</p></div>
-<h3>Development</h3>
-<p>Designed and developed by Cluster Labs.</p>
-<p><a class="lk" href="https://www.clusterlabs.net/" target="_blank" rel="noopener">clusterlabs.net</a></p>
 <h3>Privacy</h3>
 <p>Your choices and count stay on your device. We use anonymous statistics to see how many people use the app and to improve it.</p>
 <p class="du">Please remember us in your du‘a</p>
@@ -245,7 +239,7 @@ button:focus-visible,a:focus-visible,#pad:focus-visible{outline:2px solid var(--
 <button class="btn" id="copy" data-t="copy">نسخ الرابط</button>
 <button class="btn" id="nshare" data-t="share" hidden>مشاركة</button>
 </div>
-<a class="by" href="https://www.clusterlabs.net/" target="_blank" rel="noopener"><img src="/cl-logo.png" alt="" width="22" height="22"><span>Cluster Labs · dhikr.clusterlabs.net</span></a>
+<a class="by" href="https://www.clusterlabs.net/" target="_blank" rel="noopener"><img src="/cl-logo.png" alt="" width="22" height="22"><span data-t="dev">تطوير Cluster Labs · clusterlabs.net</span></a>
 </div>
 <div class="foot"><span class="sp"></span><button class="btn pri" id="adone" data-t="close">إغلاق</button></div>
 </div>
@@ -328,11 +322,11 @@ const G=[
 
 
 const T={
-ar:{pick:'اختر الأذكار',h1:'ذِكر — مسبحة إلكترونية هادئة',hint:'اضغط في أي مكان',settings:'الإعدادات',lang:'اللغة',repeat:'التكرار',each:'كل ضغطة',rotate:'التناوب',everyTap:'كل ضغطة',afterSet:'بعد كل مجموعة',colour:'اللون',vibrate:'اهتزاز عند الضغط',count:'العدد',reset:'تصفير',done:'تم',clear:'مسح',close:'إغلاق',choose:'اختر الذكر',about:'عن التطبيق',padLabel:'اضغط للذكر',sage:'أخضر هادئ',mist:'أزرق ضبابي',sand:'رملي',whatsapp:'واتساب',copy:'نسخ الرابط',copied:'تم النسخ',share:'مشاركة',
+ar:{dev:'تطوير Cluster Labs · clusterlabs.net',pick:'اختر الأذكار',h1:'ذِكر — مسبحة إلكترونية هادئة',hint:'اضغط في أي مكان',settings:'الإعدادات',lang:'اللغة',repeat:'التكرار',each:'كل ضغطة',rotate:'التناوب',everyTap:'كل ضغطة',afterSet:'بعد كل مجموعة',colour:'اللون',vibrate:'اهتزاز عند الضغط',count:'العدد',reset:'تصفير',done:'تم',clear:'مسح',close:'إغلاق',choose:'اختر الذكر',about:'عن التطبيق',padLabel:'اضغط للذكر',sage:'أخضر هادئ',mist:'أزرق ضبابي',sand:'رملي',whatsapp:'واتساب',copy:'نسخ الرابط',copied:'تم النسخ',share:'مشاركة',
  sel:n=>n+' مختارة',rotating:n=>n+' بالتناوب',
  sec:{q:'القرآن',s:'السنة',p:'الصلاة على النبي',n:'الأسماء الحسنى',r:'الراتب الحدادي',t:'أذكار الطريق'},
  msg:'ذِكر — مسبحة إلكترونية هادئة، وقفٌ لوجه الله ومجانية للجميع'},
-en:{pick:'Choose your adhkar',h1:'Dhikr — a calm digital tasbih',hint:'Tap anywhere',settings:'Settings',lang:'Language',repeat:'Repeat each',each:'Each tap',rotate:'Rotate',everyTap:'Every tap',afterSet:'After each set',colour:'Colour',vibrate:'Vibrate on tap',count:'Count',reset:'Reset',done:'Done',clear:'Clear',close:'Close',choose:'Choose dhikr',about:'About',padLabel:'Tap to say the dhikr',sage:'Sage green',mist:'Mist blue',sand:'Soft sand',whatsapp:'WhatsApp',copy:'Copy link',copied:'Copied',share:'Share',
+en:{dev:'Developed by Cluster Labs · clusterlabs.net',pick:'Choose your adhkar',h1:'Dhikr — a calm digital tasbih',hint:'Tap anywhere',settings:'Settings',lang:'Language',repeat:'Repeat each',each:'Each tap',rotate:'Rotate',everyTap:'Every tap',afterSet:'After each set',colour:'Colour',vibrate:'Vibrate on tap',count:'Count',reset:'Reset',done:'Done',clear:'Clear',close:'Close',choose:'Choose dhikr',about:'About',padLabel:'Tap to say the dhikr',sage:'Sage green',mist:'Mist blue',sand:'Soft sand',whatsapp:'WhatsApp',copy:'Copy link',copied:'Copied',share:'Share',
  sel:n=>n+' selected',rotating:n=>n+' rotating',
  sec:{q:'Qur’an',s:'Sunnah',p:'Salawat',n:'Beautiful Names',r:'Ratib al-Haddad',t:'Sufi awrad'},
  msg:'Dhikr — a calm digital tasbih, a free waqf for everyone'}
